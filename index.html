@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DASS-21 Self-Check: Depression, Anxiety and Stress</title>
+<meta name="description" content="Free DASS-21 questionnaire with automatic scoring for depression, anxiety and stress. Private: everything stays on your device.">
+<meta name="theme-color" content="#0e6b6f">
+<style>
+:root{
+  --bg:#f4f9f7; --wash1:#d3eee3; --wash2:#dbe7f8; --surface:#ffffff; --surface-2:#eef6f3; --soft:#e0f2ea;
+  --ink:#173532; --ink-2:#2b5551; --muted:#587270; --line:#d3e3de;
+  --primary:#1f7a6d; --primary-d:#17625a; --primary-ink:#ffffff; --focus:#1d4ed8;
+  --wave1:#c3e8d9; --wave2:#bcd3f1;
+  --danger-bg:#fdeeec; --danger-line:#c0453f;
+  --l0:#8ed8bf; --l1:#5cc3ae; --l2:#3aa7b0; --l3:#2f6fb5; --l4:#34409a;
+  --l0t:#0d2b2b; --l1t:#0d2b2b; --l2t:#0b2430; --l3t:#ffffff; --l4t:#ffffff;
+  --shadow:0 1px 2px rgba(23,53,50,.05),0 12px 32px rgba(23,53,50,.08);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1a1d; --wash1:#12403a; --wash2:#14305a; --surface:#12272b; --surface-2:#183338; --soft:#18403f;
+    --ink:#e6f3f0; --ink-2:#bfe0da; --muted:#9bb8b5; --line:#27444b;
+    --primary:#6fd3bf; --primary-d:#93e3d2; --primary-ink:#06231f; --focus:#8bb0ff;
+    --wave1:#123a36; --wave2:#142c4d;
+    --danger-bg:#321a1c; --danger-line:#e06b6b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:1.0625rem/1.55 var(--sans);min-height:100vh;display:flex;flex-direction:column;
+  background:radial-gradient(70rem 38rem at -10% -15%,var(--wash1),transparent 62%),radial-gradient(60rem 38rem at 110% -5%,var(--wash2),transparent 58%),var(--bg);
+  background-repeat:no-repeat;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2,h3{line-height:1.15;margin:0 0 .5rem;font-weight:700}
+p{margin:0 0 .85rem}
+a{color:var(--primary-d);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muted{color:var(--muted)}.small{font-size:.92rem}
+
+.topbar{padding:calc(.9rem + env(safe-area-inset-top)) 0 .4rem}
+.topbar-in{max-width:56rem;width:100%;margin:0 auto;padding:0 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:.55rem;white-space:nowrap}
+.brand svg{width:1.7rem;height:1.7rem}
+.brand small{font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--muted)}
+main{flex:1;width:100%;outline:none}
+.shell{max-width:44rem;margin:0 auto;padding:.8rem 1.1rem 2rem}
+.shell.wide{max-width:56rem}
+footer{padding:1.6rem 1rem calc(1.6rem + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:.92rem}
+footer a{font-weight:700}
+
+.btn{appearance:none;border:2px solid transparent;border-radius:999px;min-height:3.3rem;padding:.7rem 1.7rem;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;transition:background-color .15s,transform .05s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--primary);color:var(--primary-ink);box-shadow:0 8px 20px -6px color-mix(in srgb,var(--primary) 70%,transparent)}
+.btn-primary:hover{background:var(--primary-d)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--primary)}
+.btn-ghost{background:transparent;color:var(--primary-d);min-height:2.6rem;padding:.4rem .8rem;font-weight:600;white-space:nowrap}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-danger{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn-danger[data-armed]{color:var(--danger-line);border-color:var(--danger-line)}
+.btn-block{width:100%}
+
+.panel{background:var(--surface);border-radius:28px;padding:1.3rem;box-shadow:var(--shadow);margin-bottom:1.1rem}
+.notice{border-radius:20px;padding:.95rem 1.15rem;margin:0 0 1.1rem;background:var(--surface);box-shadow:var(--shadow)}
+.notice.danger{background:var(--danger-bg);box-shadow:none;border:1.5px solid var(--danger-line)}
+.notice strong{display:block;margin-bottom:.15rem}
+.notice summary{padding:.2rem 0}
+.example{background:var(--soft);border-radius:18px;padding:.75rem 1rem;margin:1rem 0;color:var(--ink-2);font-size:1rem}
+.example b{display:block;font-size:.88rem;color:var(--primary-d);margin-bottom:.1rem}
+
+/* welcome */
+.hero-in{max-width:56rem;margin:0 auto;padding:1.2rem 1.1rem 0}
+.hero h1{font-family:var(--serif);font-size:clamp(2.4rem,9.5vw,4.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.03;max-width:13ch;margin:0 0 1rem;outline:none}
+.hero .lead{font-size:1.15rem;color:var(--muted);max-width:34rem}
+.hero .lead abbr{text-decoration:underline dotted;text-underline-offset:4px}
+.cta{margin:1.4rem 0 .5rem}
+.cta-note{font-size:.88rem;color:var(--muted);margin-top:.5rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.facts li{background:var(--surface);border-radius:999px;padding:.35rem .95rem;font-size:.93rem;box-shadow:0 1px 2px rgba(23,53,50,.06)}
+.facts li::before{content:"✓";color:var(--primary);font-weight:800;margin-right:.45rem}
+.waves{display:block;width:100%;height:clamp(5rem,16vw,9rem);margin-top:1.6rem}
+.waves .w1{fill:var(--wave1)}.waves .w2{fill:var(--wave2);opacity:.75}.waves .w3{fill:var(--bg)}
+.sec{padding:.4rem 0 1.4rem}
+.sec h2{font-family:var(--serif);font-size:1.8rem;font-weight:600;margin-bottom:.9rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;counter-reset:st}
+.steps li{display:grid;grid-template-columns:2.5rem 1fr;align-items:center;gap:.8rem}
+.steps li::before{counter-increment:st;content:counter(st);width:2.5rem;height:2.5rem;border-radius:50%;background:var(--soft);color:var(--primary-d);display:grid;place-items:center;font-family:var(--serif);font-size:1.25rem;font-weight:700}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.field label{font-weight:700}
+.field input{font:inherit;color:var(--ink);background:var(--surface-2);border:2px solid transparent;border-radius:16px;padding:.7rem 1rem;min-height:3.2rem;width:100%}
+.field input::placeholder{color:var(--muted);opacity:.9}
+.field input:focus-visible{outline:none;border-color:var(--primary);background:var(--surface)}
+.hint{font-size:.9rem;color:var(--muted)}
+.row{display:grid;gap:.2rem}
+@media (min-width:36rem){.row.two{grid-template-columns:1fr 1fr;column-gap:1.4rem}}
+.stack{display:flex;flex-direction:column;gap:.7rem}
+.resume h2{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+
+/* quiz */
+.ticks{display:grid;grid-template-columns:repeat(21,1fr);gap:3px;margin:.3rem 0 .5rem}
+.ticks i{display:block;height:.5rem;border-radius:999px;background:var(--line);transition:background-color .2s}
+.ticks i.d{background:var(--l1)}
+.ticks i.c{background:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%,transparent)}
+.progress-text{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;font-weight:600;margin-bottom:.5rem}
+.cue{font-size:.95rem;color:var(--muted);margin:1.4rem 0 .5rem}
+.statement{font-family:var(--serif);font-size:clamp(1.7rem,6.4vw,2.6rem);line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0;outline:none}
+.statement .qn{display:block;width:fit-content;font-family:var(--sans);font-size:.85rem;font-weight:700;letter-spacing:0;color:var(--primary-d);background:var(--soft);border-radius:999px;padding:.1rem .75rem;margin-bottom:.6rem}
+.options{display:flex;flex-direction:column;gap:.65rem;margin:1.1rem 0 .6rem}
+.opt{appearance:none;font:inherit;color:var(--ink);text-align:left;background:var(--surface);border:2px solid transparent;border-radius:22px;padding:.7rem .95rem;min-height:4.2rem;display:flex;align-items:center;gap:.9rem;cursor:pointer;width:100%;box-shadow:var(--shadow);transition:border-color .12s,background-color .12s,transform .12s}
+.opt:hover{border-color:color-mix(in srgb,var(--primary) 45%,transparent)}
+.opt[aria-checked="true"]{border-color:var(--primary);background:var(--soft)}
+.disc{flex:none;width:2.7rem;height:2.7rem;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.3rem;background:var(--surface-2);color:var(--ink-2);transition:all .15s}
+.opt[aria-checked="true"] .disc{background:var(--primary);color:var(--primary-ink);transform:scale(1.07)}
+.opt-text{flex:1}
+.opt-main{display:block;font-weight:700;line-height:1.3}
+.opt-sub{display:block;font-size:.9rem;color:var(--muted);line-height:1.35;margin-top:.1rem}
+.pips{flex:none;display:flex;gap:.22rem;align-items:flex-end}
+.pips i{width:.5rem;border-radius:3px;background:var(--line);display:block}
+.pips i:nth-child(1){height:.6rem}.pips i:nth-child(2){height:.95rem}.pips i:nth-child(3){height:1.3rem}
+.pips.p1 i:nth-child(-n+1),.pips.p2 i:nth-child(-n+2),.pips.p3 i:nth-child(-n+3){background:var(--primary)}
+.nav{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.7fr;gap:.7rem;padding:.8rem 0 calc(.8rem + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 78%,transparent);z-index:5}
+details{margin:.4rem 0}
+summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--primary-d);list-style-position:inside}
+summary:focus-visible{outline-offset:0}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:.45rem;margin:.4rem 0 .6rem;max-width:26rem}
+.dot{appearance:none;font:inherit;font-weight:700;min-height:2.75rem;border-radius:14px;border:2px solid transparent;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(23,53,50,.08)}
+.dot.done{background:var(--soft)}
+.dot.done::after{content:" ✓";font-size:.7em}
+.dot[aria-current="step"]{background:var(--primary);color:var(--primary-ink)}
+.check{display:flex;align-items:center;gap:.6rem;font-size:.98rem;min-height:2.75rem}
+.check input{width:1.4rem;height:1.4rem;accent-color:var(--primary)}
+.kbd-tip{display:none;font-size:.9rem;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.kbd-tip{display:block}}
+kbd{font:inherit;font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 .35rem;background:var(--surface)}
+
+/* results */
+.rhero-in{max-width:56rem;margin:0 auto;padding:1.2rem 1.1rem 0}
+.rhero h1{font-family:var(--serif);font-size:clamp(2.2rem,8vw,3.6rem);font-weight:600;letter-spacing:-.01em;margin:0 0 .3rem;outline:none}
+.rhero .meta{color:var(--muted);margin:0 0 1.4rem}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.big{text-align:center}
+.big .l{font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.gauge{position:relative;width:min(100%,9rem);margin:0 auto}
+.ring{display:block;width:100%;height:auto}
+.ring .track{fill:none;stroke:var(--line);stroke-width:9}
+.ring .prog{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)}
+.gauge .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-size:clamp(1.9rem,8vw,2.8rem);font-weight:700;line-height:1}
+.gauge .n small{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--muted);margin-top:.15rem}
+.big .w{display:inline-block;margin-top:.5rem;font-weight:700;font-size:.85rem;border-radius:999px;padding:.12rem .7rem}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0 1.2rem}
+.actions .btn-primary{flex:1 1 15rem}
+.scale{background:var(--surface);border-radius:28px;padding:1.4rem;box-shadow:var(--shadow);margin-bottom:1.1rem}
+.scale-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem}
+.scale-head h2{font-family:var(--serif);font-size:1.8rem;font-weight:600;margin:0}
+.badge{display:inline-block;border-radius:999px;padding:.12rem .8rem;font-weight:700;font-size:.9rem}
+.lv0{background:var(--l0);color:var(--l0t)}.lv1{background:var(--l1);color:var(--l1t)}.lv2{background:var(--l2);color:var(--l2t)}.lv3{background:var(--l3);color:var(--l3t)}.lv4{background:var(--l4);color:var(--l4t)}
+.band{position:relative;display:flex;height:.8rem;margin:2.2rem 0 .6rem}
+.band span{display:block;height:100%}
+.band span+span{margin-left:2px}
+.band span:first-child{border-radius:999px 0 0 999px}.band span:nth-child(5){border-radius:0 999px 999px 0}
+.pin{position:absolute;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.9rem;margin-bottom:.1rem}
+.pin::after{content:"";width:3px;height:1rem;background:var(--ink);display:block;border-radius:2px}
+.pin b{background:var(--ink);color:var(--bg);border-radius:999px;padding:0 .6rem;line-height:1.55}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem .9rem;list-style:none;margin:0 0 .9rem;padding:0;font-size:.86rem;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:.35rem}
+.legend i{width:.8rem;height:.8rem;border-radius:50%;display:inline-block}
+.legend .on{color:var(--ink);font-weight:700}
+.tips{padding-left:1.2rem;margin:.3rem 0 .6rem}
+.tips li{margin-bottom:.5rem}
+.tips em{display:block;font-style:normal;color:var(--muted);font-size:.93rem}
+.cols{display:grid;gap:1rem}
+@media (min-width:48rem){.cols{grid-template-columns:1.1fr 1fr;column-gap:2.5rem}}
+.cols h3{font-size:1rem;color:var(--primary-d)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.5rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--surface-2)}
+td.num,th.num{text-align:center;white-space:nowrap}
+.ans-score{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--soft);font-family:var(--serif);font-weight:700}
+.tablewrap{overflow-x:auto}
+.link-btn{appearance:none;background:none;border:0;color:var(--primary-d);font:inherit;text-decoration:underline;cursor:pointer;padding:.25rem;min-height:2.5rem}
+.fold{background:var(--surface);border-radius:22px;padding:.3rem 1.2rem;margin-bottom:.8rem;box-shadow:var(--shadow)}
+
+#toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:999px;padding:.75rem 1.3rem;max-width:min(92vw,28rem);font-weight:600;transition:opacity .2s,transform .2s;z-index:50;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:var(--danger-line);color:#fff;border-radius:18px}
+
+@media (max-width:30rem){
+  .brand small{display:none}
+  .shell{padding:.5rem 1rem 1.5rem}
+  .cue{margin-top:1rem}
+  .opt{min-height:3.6rem;padding:.5rem .75rem;gap:.7rem;border-radius:20px}
+  .disc{width:2.4rem;height:2.4rem;font-size:1.15rem}
+  .opt-main{font-size:.97rem}.opt-sub{font-size:.84rem}
+  .btn{min-height:3rem}
+  .example{margin:.7rem 0;font-size:.95rem}
+  .pips{display:none}
+  .scale{padding:1.1rem}
+}
+@media (min-width:48rem){body{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .topbar,.actions,.nav,footer,#toast,.no-print,.waves{display:none!important}
+  body{background:#fff;color:#000}
+  .scale,.fold,.panel{box-shadow:none;border:1px solid #ccc}
+  details>*{display:block}
+}
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1f7a6d"/><path d="M5 18c3-4 6-4 9 0s6 4 9 0 4-3 4-3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M5 23c3-3 6-3 9 0s6 3 9 0 4-2 4-2" fill="none" stroke="#bfe9dd" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="10" r="2.4" fill="#f6e7b8"/></svg>DASS-21 <small>self-check</small></div>
+    <button type="button" class="btn btn-ghost no-print" id="exitBtn" hidden>Save &amp; exit</button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1" aria-live="off">
+  <noscript><div class="notice danger"><strong>JavaScript is turned off</strong>This questionnaire needs JavaScript to calculate your scores. Please turn it on in your browser settings and reload the page.</div></noscript>
+</main>
+
+<div id="live" class="visually-hidden" role="status" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <span>@2026 Creat de <a href="https://www.psyalexsimion.com" target="_blank" rel="noopener noreferrer">Alex Simion</a></span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ *
+   * DATA
+   * ------------------------------------------------------------------ */
+  var LEVELS = ['Normal', 'Mild', 'Moderate', 'Severe', 'Extremely severe'];
+  var LEVEL_COLORS = ['#8ed8bf', '#5cc3ae', '#3aa7b0', '#2f6fb5', '#34409a']; // PDF only
+  var LEVEL_TEXT = ['#0d2b2b', '#0d2b2b', '#0b2430', '#ffffff', '#ffffff'];
+  function lv(k) { return 'var(--l' + k + ')'; }
+
+  var OPTIONS = [
+    { v: 0, label: 'Did not apply to me at all', hint: 'Not at all this week' },
+    { v: 1, label: 'Applied to me to some degree, or some of the time', hint: 'A little: roughly 1\u20132 days' },
+    { v: 2, label: 'Applied to me to a considerable degree, or a good part of the time', hint: 'Quite often: roughly 3\u20135 days' },
+    { v: 3, label: 'Applied to me very much, or most of the time', hint: 'Most of the time: almost every day' }
+  ];
+
+  // s = subscale (D depression, A anxiety, S stress) per the official DASS-21 key
+  var ITEMS = [
+    { n: 1,  s: 'S', t: 'I found it hard to wind down', ex: 'You kept thinking about work after hours, or could not switch off and calm down after a busy day.' },
+    { n: 2,  s: 'A', t: 'I was aware of dryness of my mouth', ex: 'Your mouth felt dry and you needed water often, even though you were not exercising or in a hot place.' },
+    { n: 3,  s: 'D', t: 'I couldn\u2019t seem to experience any positive feeling at all', ex: 'A favourite meal, music or good news did not make you feel any better.' },
+    { n: 4,  s: 'A', t: 'I experienced breathing difficulty (eg, excessively rapid breathing, breathlessness in the absence of physical exertion)', ex: 'You breathed fast or felt short of breath while sitting or resting, not after stairs or exercise.' },
+    { n: 5,  s: 'D', t: 'I found it difficult to work up the initiative to do things', ex: 'Simple tasks such as replying to a message, washing dishes or getting out of bed felt very hard to start.' },
+    { n: 6,  s: 'S', t: 'I tended to over-react to situations', ex: 'You snapped over something small, or reacted more strongly than the situation deserved.' },
+    { n: 7,  s: 'A', t: 'I experienced trembling (eg, in the hands)', ex: 'Your hands shook when holding a cup or typing, and it was not because of cold or exercise.' },
+    { n: 8,  s: 'S', t: 'I felt that I was using a lot of nervous energy', ex: 'You felt wired, tense or restless, as if running on adrenaline and unable to sit still.' },
+    { n: 9,  s: 'A', t: 'I was worried about situations in which I might panic and make a fool of myself', ex: 'You avoided a meeting, a crowd or speaking in public because you feared panicking in front of others.' },
+    { n: 10, s: 'D', t: 'I felt that I had nothing to look forward to', ex: 'You had no plan, event or day ahead that you were looking forward to, even a small one.' },
+    { n: 11, s: 'S', t: 'I found myself getting agitated', ex: 'You felt on edge or irritable, and small delays or noises really bothered you.' },
+    { n: 12, s: 'S', t: 'I found it difficult to relax', ex: 'Even on a free evening or weekend, your body or mind would not settle down.' },
+    { n: 13, s: 'D', t: 'I felt down-hearted and blue', ex: 'You felt sad, low or close to tears for a good part of the day.' },
+    { n: 14, s: 'S', t: 'I was intolerant of anything that kept me from getting on with what I was doing', ex: 'You got very annoyed when a call, a person or a delay interrupted your task.' },
+    { n: 15, s: 'A', t: 'I felt I was close to panic', ex: 'Your heart raced, you felt out of control, or you felt that something terrible was about to happen.' },
+    { n: 16, s: 'D', t: 'I was unable to become enthusiastic about anything', ex: 'Hobbies, plans or news that normally excite you felt flat or uninteresting.' },
+    { n: 17, s: 'D', t: 'I felt I wasn\u2019t worth much as a person', ex: 'Thoughts such as \u201cI am not good enough\u201d or \u201cI am a burden\u201d crossed your mind.', care: true },
+    { n: 18, s: 'S', t: 'I felt that I was rather touchy', ex: 'You were easily hurt or offended, or took comments personally.' },
+    { n: 19, s: 'A', t: 'I was aware of the action of my heart in the absence of physical exertion (eg, sense of heart rate increase, heart missing a beat)', ex: 'You noticed your heart pounding, racing or skipping a beat while you were resting.' },
+    { n: 20, s: 'A', t: 'I felt scared without any good reason', ex: 'You felt a sudden fear or unease with no clear trigger or danger.' },
+    { n: 21, s: 'D', t: 'I felt that life was meaningless', ex: 'You felt that nothing really matters, or that there is no point in anything.', care: true }
+  ];
+
+  var SCALES = [
+    {
+      key: 'D', name: 'Depression',
+      about: 'Low mood, loss of interest and motivation, feeling hopeless or of little worth.',
+      bands: [[0, 9], [10, 13], [14, 20], [21, 27], [28, 42]],
+      desc: [
+        'Your answers show no significant signs of low mood or loss of interest over the past week.',
+        'Some signs of low mood, such as less enjoyment or motivation than usual.',
+        'A noticeable level of low mood, lowered motivation or hopeless thoughts.',
+        'A high level of depression symptoms that is probably affecting your daily life.',
+        'A very high level of depression symptoms. Support from a professional is strongly recommended.'
+      ],
+      tips: [
+        { t: 'Plan one small, pleasant activity', e: 'e.g. a 10-minute walk, a favourite song, or a call with a friend.' },
+        { t: 'Keep a gentle daily routine', e: 'e.g. get up and go to bed at similar times, and eat regular meals.' },
+        { t: 'Tell someone how you feel', e: 'e.g. \u201cI have been feeling low lately. Can we talk?\u201d' }
+      ]
+    },
+    {
+      key: 'A', name: 'Anxiety',
+      about: 'Physical tension and alarm (racing heart, trembling), fear and worry about panic.',
+      bands: [[0, 7], [8, 9], [10, 14], [15, 19], [20, 42]],
+      desc: [
+        'Your answers show no significant anxiety symptoms (physical tension, panic or fear) over the past week.',
+        'Mild anxiety signs, for example an occasional racing heart, tension or worry.',
+        'A noticeable level of anxiety, such as frequent physical tension or fear of panicking.',
+        'A high level of anxiety that is probably getting in the way of daily activities.',
+        'A very high level of anxiety. Support from a professional is strongly recommended.'
+      ],
+      tips: [
+        { t: 'Slow your breathing for two minutes', e: 'e.g. breathe in for 4 seconds, out for 6 seconds, and repeat.' },
+        { t: 'Ground yourself when your body feels on alert', e: 'e.g. name 5 things you can see, 4 you can touch and 3 you can hear.' },
+        { t: 'Notice what feeds the alarm', e: 'e.g. a lot of coffee, little sleep, or constantly checking your phone.' }
+      ]
+    },
+    {
+      key: 'S', name: 'Stress',
+      about: 'Difficulty relaxing, nervous tension, irritability and being easily upset.',
+      bands: [[0, 14], [15, 18], [19, 25], [26, 33], [34, 42]],
+      desc: [
+        'Your stress level is within the typical range.',
+        'Mildly raised stress: you may feel more tense or irritable than usual.',
+        'Moderately raised stress: it is hard to relax and you get irritated more easily.',
+        'High stress that is probably wearing you down.',
+        'Very high stress. Consider talking to a professional and lowering your load where you can.'
+      ],
+      tips: [
+        { t: 'Schedule real breaks', e: 'e.g. 10 minutes away from screens after every 90 minutes of work.' },
+        { t: 'Choose one priority at a time', e: 'e.g. write your top 3 tasks for tomorrow and start with the smallest.' },
+        { t: 'Release physical tension', e: 'e.g. stretch your shoulders, walk outside, or do a short body scan before bed.' }
+      ]
+    }
+  ];
+  var SCALE_BY_KEY = {};
+  SCALES.forEach(function (s) {
+    s.items = ITEMS.filter(function (i) { return i.s === s.key; }).map(function (i) { return i.n; });
+    SCALE_BY_KEY[s.key] = s;
+  });
+
+  /* ------------------------------------------------------------------ *
+   * SCORING (pure functions)
+   * ------------------------------------------------------------------ */
+  function levelFor(scale, score) {
+    var b = scale.bands;
+    for (var i = 0; i < b.length; i++) { if (score >= b[i][0] && score <= b[i][1]) return i; }
+    return b.length - 1;
+  }
+
+  function computeScores(answers) {
+    var out = { complete: true, missing: [] };
+    answers.forEach(function (a, i) { if (a === null || a === undefined) { out.complete = false; out.missing.push(i + 1); } });
+    SCALES.forEach(function (sc) {
+      var raw = 0;
+      sc.items.forEach(function (n) { var a = answers[n - 1]; if (typeof a === 'number') raw += a; });
+      var score = raw * 2; // DASS-21 totals are doubled to match DASS-42 ranges
+      out[sc.key] = { raw: raw, score: score, level: levelFor(sc, score) };
+    });
+    out.flag = (answers[20] !== null && answers[20] >= 2) || out.D.level >= 3;
+    return out;
+  }
+
+  function adviceFor(level) {
+    if (level <= 1) return 'Keep up the habits that support you. If things change or you start to worry, talk to someone you trust.';
+    if (level === 2) return 'It may help to talk with your family doctor or a psychologist about how you have been feeling.';
+    return 'We recommend contacting a doctor or a mental health professional soon and sharing these results with them.';
+  }
+
+  var FLAG_TEXT = 'Some of your answers show that things have felt very heavy. You do not have to handle this alone. Please consider talking soon with someone you trust or with a mental health professional. If you feel unsafe or think you might harm yourself, call your local emergency number right away (112 in Romania and the EU) or find a helpline in your country at findahelpline.com.';
+
+  /* ------------------------------------------------------------------ *
+   * STATE + STORAGE
+   * ------------------------------------------------------------------ */
+  var STORE_KEY = 'dass21.v1';
+  var state = { view: 'welcome', answers: blank(), idx: 0, name: '', date: todayStr(), auto: true, fromResults: false };
+  var advanceTimer = null;
+  var confirmTimer = null;
+
+  function blank() { var a = []; for (var i = 0; i < 21; i++) a.push(null); return a; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function validDate(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false;
+    var p = s.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return d.getUTCFullYear() === p[0] && d.getUTCMonth() === p[1] - 1 && d.getUTCDate() === p[2];
+  }
+  function prettyDate(s) {
+    if (!validDate(s)) s = todayStr();
+    var p = s.split('-').map(Number);
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return p[2] + ' ' + months[p[1] - 1] + ' ' + p[0];
+  }
+  function answeredCount() { return state.answers.filter(function (a) { return a !== null; }).length; }
+
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ answers: state.answers, idx: state.idx, name: state.name, date: state.date, auto: state.auto }));
+    } catch (e) { /* storage unavailable: the app still works for this session */ }
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && Array.isArray(d.answers) && d.answers.length === 21 &&
+          d.answers.every(function (a) { return a === null || a === 0 || a === 1 || a === 2 || a === 3; })) {
+        state.answers = d.answers;
+        state.idx = Math.min(20, Math.max(0, parseInt(d.idx, 10) || 0));
+        state.name = typeof d.name === 'string' ? d.name.slice(0, 60) : '';
+        state.date = validDate(d.date) ? d.date : todayStr();
+        state.auto = d.auto !== false;
+      }
+    } catch (e) { /* ignore corrupted storage */ }
+  }
+  function clearStore() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+  /* ------------------------------------------------------------------ *
+   * DOM HELPERS
+   * ------------------------------------------------------------------ */
+  var app = document.getElementById('app');
+  var exitBtn = document.getElementById('exitBtn');
+  var topbar = document.getElementById('topbar');
+
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : String(v));
+    });
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return e;
+  }
+
+  function announce(msg) {
+    var l = document.getElementById('live');
+    l.textContent = '';
+    setTimeout(function () { l.textContent = msg; }, 30);
+  }
+  var toastTimer = null;
+  function toast(msg, isErr) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'show' + (isErr ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ''; }, 4500);
+  }
+
+  function mount(node, opts) {
+    opts = opts || {};
+    app.innerHTML = '';
+    if (opts.bare) app.appendChild(node);
+    else app.appendChild(h('div', { class: 'shell' + (opts.wide ? ' wide' : '') }, [node]));
+    topbar.className = 'topbar';
+    exitBtn.hidden = state.view !== 'quiz';
+    if (!opts.keepScroll) { try { window.scrollTo(0, 0); } catch (e) {} }
+    var f = opts.focus ? app.querySelector(opts.focus) : null;
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * ROUTING (hash + history so the phone Back button behaves)
+   * ------------------------------------------------------------------ */
+  function setHash(hash, replace) {
+    try {
+      var url = location.pathname + location.search + hash;
+      if (replace) history.replaceState({ v: hash }, '', url); else history.pushState({ v: hash }, '', url);
+    } catch (e) { /* e.g. sandboxed frame: navigation still works without history */ }
+  }
+  function show(view, opts) {
+    opts = opts || {};
+    clearTimeout(advanceTimer);
+    state.view = view;
+    if (view === 'welcome') { if (!opts.noHash) setHash('', opts.replace); renderWelcome(); }
+    else if (view === 'quiz') { if (!opts.noHash) setHash('#quiz', opts.replace); renderQuiz(); }
+    else if (view === 'results') {
+      if (!computeScores(state.answers).complete) { show('quiz', { replace: true }); return; }
+      if (!opts.noHash) setHash('#results', opts.replace);
+      renderResults();
+    }
+  }
+  window.addEventListener('popstate', function () {
+    var hsh = location.hash;
+    if (hsh === '#results') show('results', { noHash: true });
+    else if (hsh === '#quiz') show('quiz', { noHash: true });
+    else show('welcome', { noHash: true });
+  });
+
+  /* ------------------------------------------------------------------ *
+   * VIEW: WELCOME
+   * ------------------------------------------------------------------ */
+  var WAVES_SVG = '<svg class="waves" viewBox="0 0 1200 160" preserveAspectRatio="none" focusable="false"><path class="w1" d="M0 70C150 20 300 20 450 60S750 120 900 80s220-50 300-20V160H0Z"/><path class="w2" d="M0 100C160 60 320 60 480 95S800 140 960 105s170-35 240-15V160H0Z"/><path class="w3" d="M0 130C180 105 340 105 520 128S850 155 1010 132s130-14 190-6V160H0Z"/></svg>';
+
+  function renderWelcome() {
+    var started = answeredCount() > 0;
+    var nameInput = h('input', { id: 'name', type: 'text', maxlength: '60', autocomplete: 'off', placeholder: 'e.g. Maria Popescu (optional)', value: state.name, 'aria-describedby': 'nameHint' });
+    var dateInput = h('input', { id: 'date', type: 'date', max: todayStr(), value: state.date, 'aria-describedby': 'dateHint' });
+
+    function readForm() {
+      state.name = nameInput.value.trim().slice(0, 60);
+      state.date = validDate(dateInput.value) ? dateInput.value : todayStr();
+    }
+
+    var resumeBlock = started ? h('div', { class: 'panel resume' }, [
+      h('h2', { text: 'Welcome back' }),
+      h('p', { text: 'You have answered ' + answeredCount() + ' of 21 statements. Your answers are saved on this device only.' }),
+      h('div', { class: 'stack' }, [
+        h('button', { type: 'button', class: 'btn btn-primary', id: 'resumeBtn', text: answeredCount() === 21 ? 'See my results' : 'Continue where I left off', onclick: function () {
+          readForm(); save();
+          if (answeredCount() === 21) show('results'); else { state.idx = Math.max(0, state.answers.indexOf(null)); state.fromResults = false; show('quiz'); }
+        } }),
+        h('button', { type: 'button', class: 'btn btn-secondary', id: 'freshBtn', text: 'Start a new questionnaire', onclick: function () {
+          readForm(); state.answers = blank(); state.idx = 0; state.fromResults = false; save(); show('quiz');
+        } })
+      ])
+    ]) : null;
+
+
+
+    function begin() { readForm(); state.idx = 0; state.fromResults = false; save(); show('quiz'); }
+    var heroStart = started ? null : h('button', { type: 'button', class: 'btn btn-primary', id: 'startBtn', text: 'Start the questionnaire', onclick: begin });
+    var startBtn = started ? null : h('button', { type: 'button', class: 'btn btn-primary btn-block', id: 'startBtn2', text: 'Start with these details', onclick: begin });
+    var waves = h('div', { 'aria-hidden': 'true' });
+    waves.innerHTML = WAVES_SVG;
+
+    var hero = h('section', { class: 'hero', 'aria-labelledby': 'title' }, [
+      h('div', { class: 'hero-in' }, [
+        h('h1', { id: 'title', tabindex: '-1', text: 'How has the past week felt?' }),
+        h('p', { class: 'lead' }, [
+          'The ', h('abbr', { title: 'Depression Anxiety Stress Scales, 21-item version', text: 'DASS-21' }),
+          ' is a well-known set of 21 short statements. Answer them and see your depression, anxiety and stress scores straight away.'
+        ]),
+        heroStart ? h('div', { class: 'cta' }, [heroStart, h('div', { class: 'cta-note', text: 'Think about the whole week, not just today. Name and date are optional and further down.' })]) : null,
+        h('ul', { class: 'facts' }, [
+          h('li', { text: 'About 3\u20135 minutes' }),
+          h('li', { text: 'Private, stays on your device' }),
+          h('li', { text: 'No right or wrong answers' })
+        ])
+      ]),
+      waves
+    ]);
+
+    var body = h('div', { class: 'shell' }, [
+      resumeBlock,
+      h('section', { class: 'sec' }, [
+        h('h2', { text: 'How it works' }),
+        h('ol', { class: 'steps' }, [
+          h('li', { text: 'Read one statement at a time. Each one has an example to help you.' }),
+          h('li', { text: 'Choose 0, 1, 2 or 3 for how much it applied to you in the past week.' }),
+          h('li', { text: 'See your results and save them as a PDF to keep or share with a professional.' })
+        ]),
+        h('div', { class: 'example' }, [
+          h('b', { text: 'Example' }),
+          'Statement: \u201cI found it hard to wind down.\u201d A couple of evenings: choose 1. Most evenings: choose 2. Almost every day: choose 3. Not at all: choose 0.'
+        ])
+      ]),
+      h('section', { class: 'panel' }, [
+        h('h2', { text: 'Before you start', style: 'font-family:var(--serif);font-weight:600;font-size:1.6rem' }),
+        h('p', { class: 'muted', text: 'Both fields are optional and only appear on your results page and PDF.' }),
+        h('div', { class: 'row two' }, [
+          h('div', { class: 'field' }, [
+            h('label', { for: 'name', text: 'Your name' }), nameInput,
+            h('span', { id: 'nameHint', class: 'hint', text: 'Leave empty to stay anonymous.' })
+          ]),
+          h('div', { class: 'field' }, [
+            h('label', { for: 'date', text: 'Date' }), dateInput,
+            h('span', { id: 'dateHint', class: 'hint', text: 'Today is filled in. Change it if needed.' })
+          ])
+        ]),
+        startBtn
+      ]),
+      h('div', { class: 'notice', role: 'note' }, [
+        h('strong', { text: 'Please note' }),
+        'This questionnaire is a screening tool, not a diagnosis. Only a qualified professional can diagnose a condition. If you are in crisis, call your local emergency number (112 in Romania and the EU).'
+      ]),
+      h('p', { class: 'small muted', text: 'Based on the DASS-21 by Lovibond and Lovibond (1995). Your answers are stored only in this browser, on this device.' })
+    ]);
+    mount(h('div', { class: 'page' }, [hero, body]), { bare: true, focus: '#title' });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * VIEW: QUIZ
+   * ------------------------------------------------------------------ */
+  function renderQuiz() {
+    var i = state.idx, it = ITEMS[i];
+    var group = h('div', { class: 'options', role: 'radiogroup', 'aria-labelledby': 'q-title', id: 'optGroup' });
+    OPTIONS.forEach(function (o) {
+      group.appendChild(h('button', {
+        type: 'button', class: 'opt', role: 'radio', 'aria-checked': 'false', tabindex: '-1', 'data-v': o.v,
+        title: 'Choose ' + o.v + ': ' + o.label,
+        onclick: function () { choose(o.v); }
+      }, [
+        h('span', { class: 'disc', 'aria-hidden': 'true', text: String(o.v) }),
+        h('span', { class: 'opt-text' }, [h('span', { class: 'opt-main', text: o.label }), h('span', { class: 'opt-sub', text: o.hint })]),
+        h('span', { class: 'pips p' + o.v, 'aria-hidden': 'true' }, [h('i'), h('i'), h('i')])
+      ]));
+    });
+    group.addEventListener('keydown', function (ev) {
+      var btns = Array.prototype.slice.call(group.querySelectorAll('.opt'));
+      var cur = btns.indexOf(document.activeElement), nxt = -1;
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') nxt = (cur + 1) % btns.length;
+      else if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') nxt = (cur - 1 + btns.length) % btns.length;
+      else if (ev.key === 'Home') nxt = 0;
+      else if (ev.key === 'End') nxt = btns.length - 1;
+      if (nxt >= 0) { ev.preventDefault(); btns.forEach(function (b, k) { b.tabIndex = k === nxt ? 0 : -1; }); btns[nxt].focus(); }
+    });
+
+    var dots = h('div', { class: 'dots' });
+    ITEMS.forEach(function (x, k) {
+      dots.appendChild(h('button', { type: 'button', class: 'dot', 'data-i': k, text: String(k + 1), onclick: function () { goQuestion(k); } }));
+    });
+
+    var careBox = it.care ? h('details', { class: 'notice' }, [
+      h('summary', { text: 'Feeling overwhelmed? Help is available' }),
+      h('p', { class: 'small', text: 'If thoughts like this are strong or frequent, please talk to someone you trust or a professional. If you may be in danger, call your local emergency number now (112 in Romania and the EU). You can find a helpline in your country at findahelpline.com.' })
+    ]) : null;
+
+    var node = h('section', { 'aria-labelledby': 'q-title' }, [
+      h('div', { class: 'progress' }, [
+        h('div', { class: 'progress-text' }, [h('span', { id: 'pos' }), h('span', { id: 'cnt', class: 'muted' })]),
+        h('div', { class: 'ticks', id: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '21', 'aria-label': 'Statements answered' },
+          ITEMS.map(function () { return h('i'); }))
+      ]),
+      h('p', { class: 'cue', text: 'Over the past week, how much did this statement apply to you?' }),
+      h('h2', { class: 'statement', id: 'q-title', tabindex: '-1' }, [h('span', { class: 'qn', text: 'Statement ' + it.n }), it.t]),
+      h('div', { class: 'example' }, [h('b', { text: 'For example' }), it.ex]),
+      group,
+      h('p', { class: 'kbd-tip' }, ['Tip: press ', h('kbd', { text: '0' }), ' to ', h('kbd', { text: '3' }), ' on your keyboard to answer.']),
+      h('div', { id: 'unanswered', role: 'alert' }),
+      h('div', { class: 'nav' }, [
+        h('button', { type: 'button', class: 'btn btn-secondary', id: 'backBtn', text: 'Back', onclick: function () {
+          if (i === 0) { show('welcome'); } else goQuestion(i - 1);
+        } }),
+        h('button', { type: 'button', class: 'btn btn-primary', id: 'nextBtn', onclick: nextClicked })
+      ]),
+      careBox,
+      h('details', { id: 'rate' }, [
+        h('summary', { text: 'Not sure which number to pick?' }),
+        h('div', { class: 'tablewrap' }, [h('table', {}, [
+          h('tbody', {}, OPTIONS.map(function (o) { return h('tr', {}, [h('th', { class: 'num', text: String(o.v) }), h('td', {}, [h('b', { text: o.label }), h('br'), h('span', { class: 'muted', text: o.hint })])]); }))
+        ])]),
+        h('p', { class: 'small muted', text: 'The day counts are only a rough guide. Go with what feels closest.' })
+      ]),
+      h('details', { id: 'jump' }, [
+        h('summary', { id: 'jumpSum' }),
+        dots
+      ]),
+      h('label', { class: 'check' }, [
+        h('input', { type: 'checkbox', id: 'autoChk', onchange: function (ev) { state.auto = ev.target.checked; save(); } }),
+        'Move to the next statement automatically'
+      ])
+    ]);
+    mount(node, { focus: '#q-title' });
+    document.getElementById('autoChk').checked = state.auto;
+    updateQuizUI();
+  }
+
+  function updateQuizUI() {
+    var i = state.idx, ans = state.answers[i], done = answeredCount();
+    document.getElementById('pos').textContent = 'Statement ' + (i + 1) + ' of 21';
+    document.getElementById('cnt').textContent = done + ' answered';
+    var bar = document.getElementById('bar');
+    bar.setAttribute('aria-valuenow', String(done));
+    bar.setAttribute('aria-valuetext', done + ' of 21 answered');
+    Array.prototype.forEach.call(bar.children, function (t, k) {
+      t.className = (state.answers[k] !== null ? 'd' : '') + (k === i ? ' c' : '');
+    });
+    var btns = document.querySelectorAll('#optGroup .opt'), focusable = false;
+    Array.prototype.forEach.call(btns, function (b) {
+      var v = Number(b.getAttribute('data-v')), on = ans === v;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.classList.toggle('up', ans !== null && v <= ans);
+      b.classList.toggle('down', ans !== null && v < ans);
+      b.tabIndex = on ? 0 : -1;
+      if (on) focusable = true;
+    });
+    if (!focusable && btns.length) btns[0].tabIndex = 0;
+    var next = document.getElementById('nextBtn'), last = i === 20;
+    next.textContent = state.fromResults ? 'Back to my results' : (last ? 'See my results' : 'Next');
+    next.disabled = ans === null;
+    var back = document.getElementById('backBtn');
+    back.textContent = i === 0 ? 'Cancel' : 'Back';
+    if (state.fromResults && i === 0) back.textContent = 'Back';
+    document.getElementById('jumpSum').textContent = 'Jump to a statement (' + done + ' of 21 answered)';
+    Array.prototype.forEach.call(document.querySelectorAll('.dot'), function (d) {
+      var k = Number(d.getAttribute('data-i')), a = state.answers[k];
+      d.classList.toggle('done', a !== null);
+      if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+      d.setAttribute('aria-label', 'Statement ' + (k + 1) + (a !== null ? ', answered ' + a : ', not answered yet') + (k === i ? ', current' : ''));
+    });
+  }
+
+  function choose(v) {
+    if (state.view !== 'quiz') return;
+    var i = state.idx;
+    state.answers[i] = v;
+    document.getElementById('unanswered').innerHTML = '';
+    save();
+    updateQuizUI();
+    announce('Answer ' + v + ' selected for statement ' + (i + 1));
+    clearTimeout(advanceTimer);
+    if (state.auto) {
+      if (state.fromResults) {
+        advanceTimer = setTimeout(function () { if (state.view === 'quiz' && state.idx === i) show('results'); }, 420);
+      } else if (i < 20) {
+        advanceTimer = setTimeout(function () { if (state.view === 'quiz' && state.idx === i) goQuestion(i + 1); }, 420);
+      } else {
+        var nb = document.getElementById('nextBtn'); if (nb && !nb.disabled) { try { nb.focus({ preventScroll: true }); } catch (e) { nb.focus(); } }
+      }
+    }
+  }
+
+  function goQuestion(n) {
+    clearTimeout(advanceTimer);
+    state.idx = Math.max(0, Math.min(20, n));
+    save();
+    setHash('#quiz', true);
+    renderQuiz();
+  }
+
+  function nextClicked() {
+    clearTimeout(advanceTimer);
+    var i = state.idx;
+    if (state.answers[i] === null) return;
+    if (state.fromResults) { show('results'); return; }
+    if (i < 20) { goQuestion(i + 1); return; }
+    var sc = computeScores(state.answers);
+    if (sc.complete) { show('results'); return; }
+    var box = document.getElementById('unanswered');
+    box.innerHTML = '';
+    var first = sc.missing[0];
+    box.appendChild(h('div', { class: 'notice' }, [
+      h('strong', { text: sc.missing.length === 1 ? '1 statement still needs an answer' : sc.missing.length + ' statements still need an answer' }),
+      'Missing: ' + sc.missing.join(', ') + '. ',
+      h('button', { type: 'button', class: 'link-btn', text: 'Go to statement ' + first, onclick: function () { goQuestion(first - 1); } })
+    ]));
+  }
+
+  document.addEventListener('keydown', function (ev) {
+    if (state.view !== 'quiz' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var tg = ev.target && ev.target.tagName;
+    if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+    var m = /^(?:Digit|Numpad)([0-3])$/.exec(ev.code || '') || /^([0-3])$/.exec(ev.key || '');
+    if (m) { ev.preventDefault(); choose(Number(m[1])); }
+  });
+
+  exitBtn.addEventListener('click', function () { save(); show('welcome'); });
+
+  /* ------------------------------------------------------------------ *
+   * VIEW: RESULTS
+   * ------------------------------------------------------------------ */
+  function legendFor(sc, level) {
+    var ul = h('ul', { class: 'legend' });
+    sc.bands.forEach(function (b, k) {
+      ul.appendChild(h('li', { class: k === level ? 'on' : '' }, [
+        h('i', { style: 'background:' + lv(k), 'aria-hidden': 'true' }),
+        LEVELS[k] + ' ' + b[0] + (b[1] >= 42 ? '+' : '\u2013' + b[1])
+      ]));
+    });
+    return ul;
+  }
+
+  function scaleBlock(sc, r) {
+    var total = 43; // possible scores 0..42
+    var band = h('div', { class: 'band', role: 'img', 'aria-label': sc.name + ' score ' + r.score + ' out of 42: ' + LEVELS[r.level] });
+    sc.bands.forEach(function (b, k) {
+      band.appendChild(h('span', { style: 'flex:' + (b[1] - b[0] + 1) + ';background:' + lv(k) }));
+    });
+    band.appendChild(h('div', { class: 'pin', style: 'left:' + ((r.score + 0.5) / total * 100).toFixed(2) + '%' }, [h('b', { text: String(r.score) })]));
+
+    var statementList = h('details', {}, [
+      h('summary', { text: 'See the ' + sc.items.length + ' statements behind this score' }),
+      h('div', { class: 'tablewrap' }, [h('table', {}, [
+        h('thead', {}, [h('tr', {}, [h('th', { class: 'num', text: 'No.' }), h('th', { text: 'Statement' }), h('th', { class: 'num', text: 'Your answer' })])]),
+        h('tbody', {}, sc.items.map(function (n) {
+          return h('tr', {}, [h('td', { class: 'num', text: String(n) }), h('td', { text: ITEMS[n - 1].t }), h('td', { class: 'num' }, [h('span', { class: 'ans-score', text: String(state.answers[n - 1]) })])]);
+        }))
+      ])])
+    ]);
+
+    return h('article', { class: 'scale', 'aria-labelledby': 'h-' + sc.key }, [
+      h('div', { class: 'scale-head' }, [
+        h('h2', { id: 'h-' + sc.key, text: sc.name }),
+        h('span', { class: 'badge lv' + r.level, text: LEVELS[r.level] })
+      ]),
+      h('p', { class: 'small muted', text: sc.about }),
+      band,
+      legendFor(sc, r.level),
+      h('div', { class: 'cols' }, [
+        h('div', {}, [
+          h('p', { text: sc.desc[r.level] }),
+          h('p', { text: adviceFor(r.level) })
+        ]),
+        h('div', {}, [
+          h('h3', { text: 'Ideas you can try this week' }),
+          h('ul', { class: 'tips' }, sc.tips.map(function (t) { return h('li', {}, [h('b', { text: t.t }), h('em', { text: t.e })]); }))
+        ])
+      ]),
+      statementList
+    ]);
+  }
+
+  function ringSvg(r) {
+    var NS = 'http://www.w3.org/2000/svg', C = 2 * Math.PI * 42;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('class', 'ring'); svg.setAttribute('aria-hidden', 'true');
+    var t = document.createElementNS(NS, 'circle'); t.setAttribute('class', 'track'); t.setAttribute('cx', '50'); t.setAttribute('cy', '50'); t.setAttribute('r', '42');
+    var p = document.createElementNS(NS, 'circle'); p.setAttribute('class', 'prog'); p.setAttribute('cx', '50'); p.setAttribute('cy', '50'); p.setAttribute('r', '42');
+    p.setAttribute('transform', 'rotate(-90 50 50)'); p.style.stroke = lv(r.level);
+    p.style.strokeDasharray = String(C); p.style.strokeDashoffset = String(C);
+    svg.appendChild(t); svg.appendChild(p);
+    setTimeout(function () { p.style.strokeDashoffset = String(C * (1 - r.score / 42)); }, 60);
+    return svg;
+  }
+
+  function renderResults() {
+    var res = computeScores(state.answers);
+    var pdfBtn = function (id) {
+      return h('button', { type: 'button', class: 'btn btn-primary pdf-btn', id: id, text: 'Salveaza PDF', onclick: savePdf });
+    };
+    var resetBtn = h('button', { type: 'button', class: 'btn btn-danger', id: 'resetBtn', text: 'Start over', onclick: function () {
+      var b = document.getElementById('resetBtn');
+      if (b.getAttribute('data-armed') === '1') {
+        clearTimeout(confirmTimer);
+        state.answers = blank(); state.idx = 0; state.fromResults = false; clearStore(); show('welcome');
+        return;
+      }
+      b.setAttribute('data-armed', '1'); b.textContent = 'Tap again to erase all answers';
+      confirmTimer = setTimeout(function () { b.removeAttribute('data-armed'); b.textContent = 'Start over'; }, 4000);
+    } });
+
+    var allAnswers = h('details', { class: 'fold' }, [
+      h('summary', { text: 'All my answers (change any of them)' }),
+      h('div', { class: 'tablewrap' }, [h('table', {}, [
+        h('thead', {}, [h('tr', {}, [h('th', { class: 'num', text: 'No.' }), h('th', { text: 'Statement' }), h('th', { class: 'num', text: 'Answer' }), h('th', { class: 'num', text: '' })])]),
+        h('tbody', {}, ITEMS.map(function (it) {
+          return h('tr', {}, [
+            h('td', { class: 'num', text: String(it.n) }), h('td', { text: it.t }),
+            h('td', { class: 'num' }, [h('span', { class: 'ans-score', text: String(state.answers[it.n - 1]) })]),
+            h('td', { class: 'num' }, [h('button', { type: 'button', class: 'link-btn', text: 'Change', 'aria-label': 'Change answer for statement ' + it.n, onclick: function () {
+              state.idx = it.n - 1; state.fromResults = true; save(); show('quiz');
+            } })])
+          ]);
+        }))
+      ])])
+    ]);
+
+    var ranges = h('details', { class: 'fold' }, [
+      h('summary', { text: 'How to read your scores' }),
+      h('p', { text: 'Each area has 7 statements. The answers are added up and doubled, so every area ranges from 0 to 42. This matches the standard scoring ranges of the longer DASS-42.' }),
+      h('div', { class: 'tablewrap' }, [h('table', {}, [
+        h('thead', {}, [h('tr', {}, [h('th', { text: 'Level' })].concat(SCALES.map(function (s) { return h('th', { class: 'num', text: s.name }); })))]),
+        h('tbody', {}, LEVELS.map(function (L, k) {
+          return h('tr', {}, [h('td', {}, [h('span', { class: 'badge lv' + k, text: L })])].concat(SCALES.map(function (s) {
+            var b = s.bands[k]; return h('td', { class: 'num', text: b[0] + (b[1] >= 42 ? '+' : '\u2013' + b[1]) });
+          })));
+        }))
+      ])]),
+      h('p', { class: 'small muted', text: 'These levels describe how strongly symptoms were reported in the past week. They are not diagnoses.' })
+    ]);
+
+    var waves2 = h('div', { 'aria-hidden': 'true' }); waves2.innerHTML = WAVES_SVG;
+    var hero = h('section', { class: 'rhero', 'aria-labelledby': 'title' }, [
+      h('div', { class: 'rhero-in' }, [
+        h('h1', { id: 'title', tabindex: '-1', text: 'Your results' }),
+        h('p', { class: 'meta', id: 'metaLine', text: (state.name ? state.name + ', ' : '') + prettyDate(state.date) + ', about the past week' }),
+        h('div', { class: 'trio' }, SCALES.map(function (sc) {
+          var r = res[sc.key];
+          return h('div', { class: 'big' }, [
+            h('div', { class: 'l', text: sc.name }),
+            h('div', { class: 'gauge' }, [ringSvg(r), h('div', { class: 'n' }, [String(r.score), h('small', { text: ' / 42' })])]),
+            h('div', { class: 'w lv' + r.level, text: LEVELS[r.level] })
+          ]);
+        }))
+      ]),
+      waves2
+    ]);
+
+    var body = h('div', { class: 'shell wide' }, [
+      res.flag ? h('div', { class: 'notice danger', role: 'note', id: 'flagBox' }, [h('strong', { text: 'Please read this' }), FLAG_TEXT]) : null,
+      h('div', { class: 'actions' }, [
+        pdfBtn('pdfTop'),
+        h('button', { type: 'button', class: 'btn btn-secondary', text: 'Print', onclick: function () { window.print(); } })
+      ])
+    ]);
+    SCALES.forEach(function (sc) { body.appendChild(scaleBlock(sc, res[sc.key])); });
+    body.appendChild(ranges);
+    body.appendChild(allAnswers);
+    body.appendChild(h('div', { class: 'notice', role: 'note', style: 'margin-top:1.4rem' }, [
+      h('strong', { text: 'Important' }),
+      'These results come from a screening questionnaire, not a diagnosis. They can change from week to week. Please talk to a doctor or psychologist if you are worried, and share your PDF with them if you wish.'
+    ]));
+    body.appendChild(h('div', { class: 'actions' }, [
+      pdfBtn('pdfBottom'),
+      h('button', { type: 'button', class: 'btn btn-secondary', id: 'editBtn', text: 'Review my answers', onclick: function () { state.idx = 0; state.fromResults = true; save(); show('quiz'); } }),
+      resetBtn
+    ]));
+    mount(h('div', { class: 'page' }, [hero, body]), { bare: true, focus: '#title' });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * PDF GENERATOR (no libraries; writes a standard PDF 1.4 file)
+   * ------------------------------------------------------------------ */
+  var HELV = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,
+    1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,
+    333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+
+  function asciiSafe(s) {
+    s = String(s === null || s === undefined ? '' : s);
+    try { s = s.normalize('NFD'); } catch (e) {}
+    return s.replace(/[\u0300-\u036f]/g, '')
+      .replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
+      .replace(/[\u2013\u2014]/g, '-').replace(/\u00d7/g, 'x').replace(/\u00b7/g, '-')
+      .replace(/\s+/g, ' ')
+      .replace(/[^\x20-\x7e]/g, '?');
+  }
+  function pdfEsc(s) { return s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
+  function hexRgb(hex) {
+    var n = parseInt(hex.replace('#', ''), 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255].map(function (x) { return x.toFixed(3); }).join(' ');
+  }
+  function f2(n) { return (Math.round(n * 100) / 100).toString(); }
+
+  function PdfDoc() { this.pages = []; this.cur = null; this.W = 595; this.H = 842; }
+  PdfDoc.prototype.addPage = function () { this.cur = { ops: [], links: [] }; this.pages.push(this.cur); return this.cur; };
+  PdfDoc.prototype.width = function (s, size, bold) {
+    s = asciiSafe(s); var w = 0;
+    for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i) - 32; w += (HELV[c] || 556); }
+    return w / 1000 * size * (bold ? 1.07 : 1);
+  };
+  PdfDoc.prototype.rect = function (x, top, w, hgt, fill) {
+    this.cur.ops.push(hexRgb(fill) + ' rg ' + f2(x) + ' ' + f2(this.H - top - hgt) + ' ' + f2(w) + ' ' + f2(hgt) + ' re f');
+  };
+  PdfDoc.prototype.frame = function (x, top, w, hgt, stroke, lw) {
+    this.cur.ops.push(hexRgb(stroke) + ' RG ' + f2(lw || 1) + ' w ' + f2(x) + ' ' + f2(this.H - top - hgt) + ' ' + f2(w) + ' ' + f2(hgt) + ' re S');
+  };
+  PdfDoc.prototype.line = function (x1, t1, x2, t2, color, lw) {
+    this.cur.ops.push(hexRgb(color) + ' RG ' + f2(lw || 0.5) + ' w ' + f2(x1) + ' ' + f2(this.H - t1) + ' m ' + f2(x2) + ' ' + f2(this.H - t2) + ' l S');
+  };
+  PdfDoc.prototype.text = function (s, x, base, size, bold, color) {
+    s = pdfEsc(asciiSafe(s));
+    this.cur.ops.push(hexRgb(color || '#0f2a33') + ' rg BT /' + (bold ? 'F2' : 'F1') + ' ' + f2(size) + ' Tf ' + f2(x) + ' ' + f2(this.H - base) + ' Td (' + s + ') Tj ET');
+  };
+  PdfDoc.prototype.textRight = function (s, xr, base, size, bold, color) {
+    this.text(s, xr - this.width(s, size, bold), base, size, bold, color);
+  };
+  PdfDoc.prototype.link = function (x, top, w, hgt, url) { this.cur.links.push({ x: x, top: top, w: w, h: hgt, url: url }); };
+  PdfDoc.prototype.wrap = function (s, size, bold, maxW) {
+    var words = asciiSafe(s).split(' '), lines = [], cur = '', self = this;
+    function push(w) {
+      while (self.width(w, size, bold) > maxW && w.length > 1) { // hard-break very long words
+        var k = w.length; while (k > 1 && self.width(w.slice(0, k), size, bold) > maxW) k--;
+        lines.push(w.slice(0, k)); w = w.slice(k);
+      }
+      return w;
+    }
+    words.forEach(function (w) {
+      var t = cur ? cur + ' ' + w : w;
+      if (self.width(t, size, bold) <= maxW) cur = t;
+      else { if (cur) lines.push(cur); cur = push(w); }
+    });
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  PdfDoc.prototype.build = function (title) {
+    var self = this, n = this.pages.length;
+    // footer on every page
+    this.pages.forEach(function (p, k) {
+      self.cur = p;
+      var y = self.H - 36;
+      self.line(44, y - 14, self.W - 44, y - 14, '#cddadd', 0.6);
+      var pre = '@2026 Creat de ', nm = 'Alex Simion';
+      self.text(pre, 44, y, 8.5, false, '#4b6169');
+      var x2 = 44 + self.width(pre, 8.5, false);
+      self.text(nm, x2, y, 8.5, true, '#1f7a6d');
+      var wn = self.width(nm, 8.5, true);
+      self.line(x2, y + 1.5, x2 + wn, y + 1.5, '#1f7a6d', 0.6);
+      self.link(x2, y - 9, wn, 12, 'https://www.psyalexsimion.com');
+      self.textRight('Page ' + (k + 1) + ' of ' + n, self.W - 44, y, 8.5, false, '#4b6169');
+    });
+    var objs = [];
+    function add(s) { objs.push(s); return objs.length; }
+    add('<< /Type /Catalog /Pages 2 0 R >>');
+    add('');
+    add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    var info = add('<< /Title (' + pdfEsc(asciiSafe(title)) + ') /Author (DASS-21 Self-Check) /Creator (DASS-21 Self-Check) >>');
+    var kids = [];
+    this.pages.forEach(function (p) {
+      var content = p.ops.join('\n');
+      var cid = add('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+      var aids = p.links.map(function (l) {
+        return add('<< /Type /Annot /Subtype /Link /Rect [' + [f2(l.x), f2(self.H - l.top - l.h), f2(l.x + l.w), f2(self.H - l.top)].join(' ') + '] /Border [0 0 0] /A << /S /URI /URI (' + l.url + ') >> >>');
+      });
+      var pid = add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + self.W + ' ' + self.H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + cid + ' 0 R' +
+        (aids.length ? ' /Annots [' + aids.map(function (a) { return a + ' 0 R'; }).join(' ') + ']' : '') + ' >>');
+      kids.push(pid);
+    });
+    objs[1] = '<< /Type /Pages /Kids [' + kids.map(function (k) { return k + ' 0 R'; }).join(' ') + '] /Count ' + kids.length + ' >>';
+    var out = '%PDF-1.4\n', offs = [];
+    objs.forEach(function (o, i) { offs.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+    var xref = out.length;
+    out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+    offs.forEach(function (o) { out += ('0000000000' + o).slice(-10) + ' 00000 n \n'; });
+    out += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R /Info ' + info + ' 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+    var bytes = new Uint8Array(out.length);
+    for (var i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+    return bytes;
+  };
+
+  function buildPdf(answers, name, dateStr) {
+    var res = computeScores(answers);
+    var d = new PdfDoc(), M = 44, W = d.W - 2 * M, BOTTOM = d.H - 64, y;
+    var INK = '#0f2a33', MUTED = '#4b6169';
+
+    d.addPage();
+    d.rect(0, 0, d.W, 96, '#1f7a6d'); d.rect(0, 96, d.W, 4, '#8ed8bf');
+    d.text('DASS-21 Results', M, 46, 26, true, '#ffffff');
+    d.text('Depression, Anxiety and Stress Scales: self-report screening', M, 70, 10.5, false, '#dff3ec');
+    y = 124;
+    d.text('Name: ' + (name || 'Not provided'), M, y, 11.5, true, INK);
+    d.textRight('Date: ' + prettyDate(dateStr), d.W - M, y, 11.5, true, INK);
+    y += 17;
+    d.text('Period covered: the past week. Each score is doubled to match the standard DASS-42 ranges (0-42).', M, y, 9, false, MUTED);
+    y += 20;
+
+    function ensure(hgt) { if (y + hgt > BOTTOM) { d.addPage(); y = 48; } }
+
+    SCALES.forEach(function (sc) {
+      var r = res[sc.key], inner = W - 36;
+      var descLines = d.wrap(sc.desc[r.level], 10, false, inner);
+      var advLines = d.wrap(adviceFor(r.level), 10, true, inner);
+      var cardH = 30 + 26 + 40 + descLines.length * 13 + 6 + advLines.length * 13 + 4;
+      ensure(cardH);
+      d.rect(M, y, W, cardH, '#f1f6f7');
+      d.rect(M, y, 6, cardH, LEVEL_COLORS[r.level]);
+      var x0 = M + 22, t = y + 26;
+      d.text(sc.name, x0, t, 16, true, INK);
+      d.textRight(r.score + ' / 42', M + W - 16, t, 16, true, INK);
+      // level badge
+      var bw = d.width(LEVELS[r.level], 9.5, true) + 16;
+      var bx = x0 + d.width(sc.name, 16, true) + 12;
+      d.rect(bx, t - 12, bw, 17, LEVEL_COLORS[r.level]);
+      d.text(LEVELS[r.level], bx + 8, t + 0.5, 9.5, true, LEVEL_TEXT[r.level]);
+      // band bar
+      var by = y + 44, BW = inner, bx0 = x0, pos = bx0;
+      sc.bands.forEach(function (b, k) {
+        var w = BW * (b[1] - b[0] + 1) / 43;
+        d.rect(pos, by, w, 12, LEVEL_COLORS[k]); pos += w;
+      });
+      var mx = bx0 + BW * (r.score + 0.5) / 43;
+      d.rect(mx - 3, by - 5, 6, 22, '#ffffff');
+      d.rect(mx - 1.75, by - 4, 3.5, 20, INK);
+      // legend
+      var colW = BW / 5, ly = by + 30;
+      sc.bands.forEach(function (b, k) {
+        var lx = bx0 + colW * k;
+        d.rect(lx, ly - 7, 7, 7, LEVEL_COLORS[k]);
+        d.text(LEVELS[k] + ' ' + b[0] + (b[1] >= 42 ? '+' : '-' + b[1]), lx + 10, ly, 7.8, k === r.level, k === r.level ? INK : MUTED);
+      });
+      var ty = by + 52;
+      descLines.forEach(function (ln, k) { d.text(ln, x0, ty + k * 13, 10, false, INK); });
+      ty += descLines.length * 13 + 6;
+      advLines.forEach(function (ln, k) { d.text(ln, x0, ty + k * 13, 10, true, INK); });
+      y += cardH + 12;
+    });
+
+    if (res.flag) {
+      var fl = d.wrap(FLAG_TEXT, 9.5, false, W - 28);
+      var fh = 24 + fl.length * 12.5 + 8;
+      ensure(fh);
+      d.rect(M, y, W, fh, '#fdecec'); d.frame(M, y, W, fh, '#c53030', 1.2);
+      d.text('Please read this', M + 14, y + 17, 10.5, true, '#8a1f1f');
+      fl.forEach(function (ln, k) { d.text(ln, M + 14, y + 33 + k * 12.5, 9.5, false, INK); });
+      y += fh + 12;
+    }
+
+    var disc = d.wrap('Important: this report comes from a screening questionnaire (DASS-21, Lovibond and Lovibond, 1995). It is not a diagnosis and results can change from week to week. Please talk to a doctor or psychologist if you are worried.', 8.8, false, W);
+    ensure(disc.length * 11.5 + 4);
+    disc.forEach(function (ln, k) { d.text(ln, M, y + 8 + k * 11.5, 8.8, false, MUTED); });
+
+    // page: answers
+    d.addPage(); y = 52;
+    d.text('Your answers', M, y, 18, true, INK); y += 18;
+    d.text('Scale: 0 = did not apply at all, 1 = to some degree, 2 = to a considerable degree, 3 = very much or most of the time.', M, y, 8.6, false, MUTED);
+    y += 14;
+    var cNo = M + 6, cSt = M + 34, cAr = M + W - 118, cSc = M + W - 22, stW = cAr - cSt - 12;
+    d.rect(M, y, W, 20, '#1f7a6d');
+    d.text('No.', cNo, y + 14, 9.5, true, '#ffffff'); d.text('Statement', cSt, y + 14, 9.5, true, '#ffffff');
+    d.text('Area', cAr, y + 14, 9.5, true, '#ffffff'); d.textRight('Score', cSc + 14, y + 14, 9.5, true, '#ffffff');
+    y += 20;
+    ITEMS.forEach(function (it, k) {
+      var lines = d.wrap(it.t, 9.2, false, stW), rh = Math.max(20, lines.length * 11.5 + 9);
+      if (y + rh > BOTTOM) { d.addPage(); y = 48; }
+      if (k % 2 === 0) d.rect(M, y, W, rh, '#f1f6f7');
+      d.text(String(it.n), cNo, y + 14, 9.2, true, INK);
+      lines.forEach(function (ln, j) { d.text(ln, cSt, y + 14 + j * 11.5, 9.2, false, INK); });
+      d.text(SCALE_BY_KEY[it.s].name, cAr, y + 14, 9.2, false, INK);
+      d.textRight(String(answers[k]), cSc + 8, y + 14, 10.5, true, INK);
+      y += rh;
+    });
+    d.line(M, y, M + W, y, '#cddadd', 0.8);
+    y += 22;
+    if (y + 40 > BOTTOM) { d.addPage(); y = 48; }
+    d.text('Score summary (doubled raw totals)', M, y, 10.5, true, INK); y += 15;
+    SCALES.forEach(function (sc) {
+      var r = res[sc.key];
+      d.text(sc.name + ': ' + r.score + ' / 42 (' + LEVELS[r.level] + ')  -  statements ' + sc.items.join(', '), M, y, 9.2, false, INK); y += 13;
+    });
+
+    return d.build('DASS-21 Results');
+  }
+
+  function savePdf() {
+    var res = computeScores(state.answers);
+    if (!res.complete) { toast('Please answer all 21 statements first.', true); return; }
+    try {
+      var bytes = buildPdf(state.answers, state.name, state.date);
+      var fname = 'DASS-21-results-' + (validDate(state.date) ? state.date : todayStr()) + '.pdf';
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      var nav = window.navigator;
+      if (nav && nav.msSaveOrOpenBlob) { nav.msSaveOrOpenBlob(blob, fname); }
+      else {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = fname; a.style.display = 'none';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+      }
+      toast('Your PDF is ready: ' + fname);
+      announce('PDF saved as ' + fname);
+    } catch (e) {
+      toast('Sorry, the PDF could not be created. You can use the Print button and choose \u201cSave as PDF\u201d instead.', true);
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * START
+   * ------------------------------------------------------------------ */
+  load();
+  var start = location.hash;
+  if (start === '#results' && computeScores(state.answers).complete) show('results', { replace: true });
+  else if (start === '#quiz' && answeredCount() > 0) show('quiz', { replace: true });
+  else show('welcome', { replace: true });
+
+  // minimal hooks for automated tests
+  window.__DASS21 = { ITEMS: ITEMS, SCALES: SCALES, computeScores: computeScores, buildPdf: buildPdf, state: state, asciiSafe: asciiSafe };
+})();
+</script>
+</body>
+</html>
